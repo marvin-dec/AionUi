@@ -168,7 +168,7 @@ jobs:
 
       # ---------- AionUi 构建（与官方 _build-reusable.yml Windows 步骤对齐） ----------
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '22'
 
@@ -178,12 +178,12 @@ jobs:
           bun-version: latest
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
       - name: Cache Electron artifacts
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: |
             ${{ runner.temp }}/.cache/electron
@@ -193,7 +193,7 @@ jobs:
             electron-cache-windows-x64-
 
       - name: Install dependencies
-        uses: nick-fields/retry@v3
+        uses: nick-fields/retry@v4
         with:
           timeout_minutes: 10
           max_attempts: 3
@@ -215,7 +215,7 @@ jobs:
           echo 'WindowsTargetPlatformVersion=10.0.19041.0' >> $env:GITHUB_ENV
 
       - name: Setup MSBuild
-        uses: microsoft/setup-msbuild@v2
+        uses: microsoft/setup-msbuild@v3
         with:
           vs-version: '17.0'
 
@@ -400,9 +400,10 @@ jobs:
     if: inputs.platform == 'all' || startsWith(inputs.platform, 'macos')
     outputs:
       core_commit: ${{ steps.core_commit.outputs.short }}
-    # macOS 14 镜像已于 2026-11-02 从 GitHub Actions 退役（issues/15226），
-    # 改用 macos-latest（当前为 macOS 26 ARM）：arm64 原生编译；x64 通过 Xcode 交叉编译（官方同款做法）
-    runs-on: macos-latest
+    # macOS 14 镜像已于 2026-11-02 从 GitHub Actions 退役（issues/15226）。
+    # 固定 macos-15（arm64）：arm64 原生编译；x64 通过 Xcode 交叉编译（官方同款做法）。
+    # 不使用 macos-latest：它会跟随 macOS 26 新镜像，实例化（provision）失败率更高。
+    runs-on: macos-15
     timeout-minutes: 120
     strategy:
       fail-fast: false
@@ -439,7 +440,7 @@ jobs:
           toolchain: '1.95.0'
           targets: ${{ matrix.rust_target }}
 
-      # macos-latest 是 ARM64 runner，交叉编译 x86_64-apple-darwin 需要显式安装 target
+      # macos-15 是 ARM64 runner，交叉编译 x86_64-apple-darwin 需要显式安装 target
       - name: Ensure cross-compilation target is installed (macOS)
         if: runner.os == 'macOS'
         shell: bash
@@ -521,7 +522,7 @@ jobs:
 
       # ---------- AionUi 构建（与官方 _build-reusable.yml macOS 步骤对齐） ----------
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '22'
 
@@ -531,12 +532,12 @@ jobs:
           bun-version: latest
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
       - name: Cache Electron artifacts
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: |
             ${{ runner.temp }}/.cache/electron
@@ -547,7 +548,7 @@ jobs:
             electron-cache-macos-
 
       - name: Install dependencies
-        uses: nick-fields/retry@v3
+        uses: nick-fields/retry@v4
         with:
           timeout_minutes: 10
           max_attempts: 3
