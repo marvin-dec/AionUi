@@ -17,7 +17,7 @@ import { listPersistedPreviewScopeKeys, previewScopeStorageKey, type PreviewScop
 import { peKey } from '@/renderer/pages/conversation/explorer/explorerModel';
 import { reflessTabKey } from './reflessTabKey';
 import { onPreviewWatchChange, reconcilePreviewWatch, resetPreviewWatch } from './previewWatchStore';
-import { subscribeCurrentProject } from '@/renderer/pages/conversation/explorer/currentProjectStore';
+import { subscribeCurrentProject, getCurrentProject } from '@/renderer/pages/conversation/explorer/currentProjectStore';
 import { upgradeFileRef } from '@/renderer/utils/file/previewPayload';
 
 /** DOM 片段数据结构 / DOM snippet data structure */
@@ -660,7 +660,6 @@ export const PreviewProvider: React.FC<{ children: React.ReactNode }> = ({ child
   // above picks up on its next pass over tabs.
   useEffect(() => {
     return subscribeCurrentProject(async () => {
-      const { getCurrentProject } = await import('@/renderer/pages/conversation/explorer/currentProjectStore');
       const projectId = getCurrentProject();
       if (!projectId) return;
       for (const tab of tabsRef.current) {
@@ -1114,7 +1113,14 @@ export const PreviewProvider: React.FC<{ children: React.ReactNode }> = ({ child
       if (content == null) return false;
 
       setTabs((prev) =>
-        prev.map((t) => (t.id === tabId ? { ...t, content, originalContent: content, isDirty: false } : t))
+        prev.map((t) =>
+          t.id === tabId
+            ? // A successful re-read clears readTimedOut too: the timeout banner
+              // renders ahead of content, so leaving it set would keep showing
+              // "still reading" over content that did arrive.
+              { ...t, content, originalContent: content, isDirty: false, metadata: { ...t.metadata, readTimedOut: false } }
+            : t
+        )
       );
 
       // Best-effort: a stale timestamp only costs one rejected save, which the user
