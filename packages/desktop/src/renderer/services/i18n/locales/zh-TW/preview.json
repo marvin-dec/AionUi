@@ -175,5 +175,9 @@
   "zoomIn": "放大",
   "zoomOut": "縮小",
   "zoomReset": "重設視圖",
-  "diagramZoomHint": "滾輪縮放 • 拖曳平移 • ESC 關閉"
+  "diagramZoomHint": "滾輪縮放 • 拖曳平移 • ESC 關閉",
+  "readTimedOut": {
+    "title": "Still reading this file",
+    "detail": "The file exists but reading it is taking longer than expected. Use refresh to retry."
+  }
 }

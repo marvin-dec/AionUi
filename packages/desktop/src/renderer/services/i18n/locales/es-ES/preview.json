@@ -175,5 +175,9 @@
   "zoomIn": "Acercar",
   "zoomOut": "Alejar",
   "zoomReset": "Restablecer vista",
-  "diagramZoomHint": "Desplazarse para ampliar • Arrastrar para mover • ESC para cerrar"
+  "diagramZoomHint": "Desplazarse para ampliar • Arrastrar para mover • ESC para cerrar",
+  "readTimedOut": {
+    "title": "Still reading this file",
+    "detail": "The file exists but reading it is taking longer than expected. Use refresh to retry."
+  }
 }

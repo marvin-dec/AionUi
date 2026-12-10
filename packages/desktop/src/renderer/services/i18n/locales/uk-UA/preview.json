@@ -177,5 +177,9 @@
   "zoomIn": "Збільшити",
   "zoomOut": "Зменшити",
   "zoomReset": "Скинути вигляд",
-  "diagramZoomHint": "Колесо — масштаб • Перетягування — панорама • ESC — закрити"
+  "diagramZoomHint": "Колесо — масштаб • Перетягування — панорама • ESC — закрити",
+  "readTimedOut": {
+    "title": "Still reading this file",
+    "detail": "The file exists but reading it is taking longer than expected. Use refresh to retry."
+  }
 }

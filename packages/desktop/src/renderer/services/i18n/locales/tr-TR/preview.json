@@ -175,5 +175,9 @@
   "zoomIn": "Yakınlaştır",
   "zoomOut": "Uzaklaştır",
   "zoomReset": "Görünümü sıfırla",
-  "diagramZoomHint": "Yakınlaştırmak için kaydırın • Taşımak için sürükleyin • ESC ile kapatın"
+  "diagramZoomHint": "Yakınlaştırmak için kaydırın • Taşımak için sürükleyin • ESC ile kapatın",
+  "readTimedOut": {
+    "title": "Still reading this file",
+    "detail": "The file exists but reading it is taking longer than expected. Use refresh to retry."
+  }
 }

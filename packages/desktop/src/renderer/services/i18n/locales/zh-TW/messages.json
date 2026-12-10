@@ -110,5 +110,29 @@
     "input": "輸入",
     "output": "輸出",
     "viewSteps": "查看步驟"
+  },
+  "captureSubmit": {
+    "title": "Rate Response",
+    "tooltip": "Rate",
+    "qualityLabel": "Select response quality",
+    "good": "Good",
+    "acceptable": "Acceptable",
+    "bad": "Bad",
+    "commentLabel": "Comment",
+    "commentOptional": "optional",
+    "commentPlaceholder": "Enter your feedback or suggestion",
+    "selectRequired": "Please select a quality level",
+    "todayLabel": "Today",
+    "success": "Rating submitted",
+    "failed": "Rating failed",
+    "cancel": "Cancel",
+    "submit": "Submit"
+  },
+  "starCliExt": {
+    "feedback": {
+      "description": "Submit Feedback",
+      "success": "Feedback submitted",
+      "failed": "Feedback failed"
+    }
   }
 }
