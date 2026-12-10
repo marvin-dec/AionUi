@@ -1118,7 +1118,13 @@ export const PreviewProvider: React.FC<{ children: React.ReactNode }> = ({ child
             ? // A successful re-read clears readTimedOut too: the timeout banner
               // renders ahead of content, so leaving it set would keep showing
               // "still reading" over content that did arrive.
-              { ...t, content, originalContent: content, isDirty: false, metadata: { ...t.metadata, readTimedOut: false } }
+              {
+                ...t,
+                content,
+                originalContent: content,
+                isDirty: false,
+                metadata: { ...t.metadata, readTimedOut: false },
+              }
             : t
         )
       );
@@ -1144,44 +1150,66 @@ export const PreviewProvider: React.FC<{ children: React.ReactNode }> = ({ child
   // later. Poll the same metadata call the open path used, with a short
   // backoff, and swap the tab to live content on success. Gives up after 5
   // tries; the user can still reopen the link manually after that.
-  const missingRetriedRef = useRef<Map<string, number>>(new Map());
+  //
+  // Self-driving on purpose: a failed stat changes no state, so nothing in the
+  // dependency key changes either — an effect that "waits for the next tabs
+  // change" would retry exactly once and stop. Each missing tab gets its own
+  // backoff loop here; cancelled when the tab stops being missing (or the
+  // provider unmounts).
   useEffect(() => {
     const missing = tabs.filter((t) => t.metadata?.missingFile);
     if (missing.length === 0) return undefined;
-    const firstMissing = missing[0];
-    const retried = (missingRetriedRef.current.get(firstMissing.id) ?? 0) + 1;
-    if (retried > 5) return undefined;
-    missingRetriedRef.current.set(firstMissing.id, retried);
 
-    const timer = setTimeout(
-      () => {
-        const ref = firstMissing.metadata?.fileRef;
-        if (!ref) return;
-        void ipcBridge.fs.getContentMetadata
-          .invoke({ file: ref })
-          .then(() => {
-            // The file landed — re-read through the normal ref path and clear
-            // the flag. Content-free types (pdf/office) return false here;
-            // their renderers read their own sources on the next mount.
-            void reloadTabContent(firstMissing.id).then((ok) => {
-              if (!ok) return;
-              setTabs((prev) =>
-                prev.map((t) =>
-                  t.id === firstMissing.id ? { ...t, metadata: { ...t.metadata, missingFile: false } } : t
-                )
-              );
-            });
-          })
-          .catch(() => {
-            // Still missing — the next tabs change re-enters this effect for
-            // the next attempt (bounded by the retry counter above).
-          });
-      },
-      200 * retried * retried
-    );
-    return () => clearTimeout(timer);
+    let cancelled = false;
+    const timers = new Set<ReturnType<typeof setTimeout>>();
+
+    const backoff = (attempt: number) =>
+      new Promise<void>((resolve) => {
+        const timer = setTimeout(
+          () => {
+            timers.delete(timer);
+            resolve();
+          },
+          200 * attempt * attempt
+        );
+        timers.add(timer);
+      });
+
+    const recover = async (tab: (typeof missing)[number]) => {
+      const ref = tab.metadata?.fileRef;
+      if (!ref) return;
+      for (let attempt = 1; attempt <= 5 && !cancelled; attempt++) {
+        try {
+          await ipcBridge.fs.getContentMetadata.invoke({ file: ref });
+          if (cancelled) return;
+          // The file landed. Content-free types (pdf/office) render from their
+          // own sources on the viewer's next mount — clearing the flag IS the
+          // recovery, there is nothing to re-read here. Everything else goes
+          // through the normal re-read path.
+          if (!CONTENT_FREE_PREVIEW_TYPES.has(tab.content_type)) {
+            const ok = await reloadTabContent(tab.id);
+            if (!ok || cancelled) return;
+          }
+          setTabs((prev) =>
+            prev.map((t) => (t.id === tab.id ? { ...t, metadata: { ...t.metadata, missingFile: false } } : t))
+          );
+          return;
+        } catch {
+          // Still missing — schedule the next attempt with backoff.
+          if (attempt === 5 || cancelled) return;
+          await backoff(attempt);
+        }
+      }
+    };
+
+    for (const tab of missing) void recover(tab);
+
+    return () => {
+      cancelled = true;
+      for (const timer of timers) clearTimeout(timer);
+    };
     // Deliberately keyed on tab ids + missing flags only: re-running on every
-    // content change would restart the timer for an unrelated reason.
+    // content change would restart the backoff for an unrelated reason.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tabs.map((t) => `${t.id}:${t.metadata?.missingFile ? 1 : 0}`).join('|'), reloadTabContent]);
 
