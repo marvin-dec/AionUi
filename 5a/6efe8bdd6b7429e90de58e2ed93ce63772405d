@@ -1,0 +1,86 @@
+packages/desktop/src/renderer/utils/file/previewPayload.ts
+  s_50275f7bdc3ac1::t_e8846800e94ab0 57-72
+  s_50275f7bdc3ac1::t_d6b532f904096d 210
+  s_50275f7bdc3ac1::t_dda226fb244165 56
+packages/desktop/src/renderer/pages/conversation/explorer/monitorTransport.ts
+  s_50275f7bdc3ac1::t_a48c1d7e320893 22
+  s_50275f7bdc3ac1::t_fb743263225271 156-162
+packages/desktop/src/renderer/services/i18n/locales/zh-CN/preview.json
+  s_50275f7bdc3ac1::t_02ae520ba0b625 60-63
+  s_50275f7bdc3ac1::t_8a2dcbecb668bc 177
+packages/desktop/src/renderer/pages/conversation/Preview/context/PreviewContext.tsx
+  s_50275f7bdc3ac1::t_89903417d4ff94 20-21
+  s_50275f7bdc3ac1::t_ad8561f1752489 1135-1177
+  s_50275f7bdc3ac1::t_4692b0543ca8b6 654-683
+  s_50275f7bdc3ac1::t_a06ffb6358b0ee 66-70
+  s_50275f7bdc3ac1::t_58249f39093824 684-685
+  s_50275f7bdc3ac1::t_43ce81787b30e1 1178-1180
+  s_50275f7bdc3ac1::t_78b11ab07b2296 1181
+packages/desktop/src/common/adapter/ipcBridge.ts
+  s_50275f7bdc3ac1::t_b805a4583ef8b2 1463,1470,1477
+packages/desktop/src/renderer/pages/conversation/Preview/hooks/useLocalFilePreview.ts
+  s_50275f7bdc3ac1::t_66da547e837861 69-74,88-89
+  s_50275f7bdc3ac1::t_a3a90a331f832e 11
+packages/desktop/src/renderer/pages/conversation/Preview/components/viewers/OfficeWatchViewer.tsx
+  s_50275f7bdc3ac1::t_6968b28d44e369 65-67
+tests/unit/renderer/previewWatchSubscription.test.ts
+  s_50275f7bdc3ac1::t_4829d6d444fe2c 31
+  s_50275f7bdc3ac1::t_8ab9c96a84f76b 238
+  s_50275f7bdc3ac1::t_cfbf0670ae261e 203-237,239-257
+packages/desktop/src/renderer/pages/conversation/Preview/context/previewWatchStore.ts
+  s_50275f7bdc3ac1::t_b15d4520d3141e 37,120-135,140-144
+  s_50275f7bdc3ac1::t_f5528afd02196f 136-139
+  s_50275f7bdc3ac1::t_dc1407b448c825 97
+  s_50275f7bdc3ac1::t_1f5e935023c3fd 38-49
+packages/desktop/src/renderer/services/i18n/locales/en-US/preview.json
+  s_50275f7bdc3ac1::t_aa25bf7267cb4e 60-63
+  s_50275f7bdc3ac1::t_11411396c85701 177
+packages/desktop/src/renderer/pages/conversation/Preview/components/PreviewPanel/PreviewPanel.tsx
+  s_50275f7bdc3ac1::t_cc0dc77790c1c9 229-230,232-233
+  s_50275f7bdc3ac1::t_91de3b7a659977 925-939
+  s_50275f7bdc3ac1::t_5d496aee50e704 12
+  s_50275f7bdc3ac1::t_42f4ddeb82719d 204-207,209-217,219-228,231,234-239
+  s_50275f7bdc3ac1::t_abcc420b8a56ce 240-242
+  s_50275f7bdc3ac1::t_2604ff2f76dad3 940-942
+  s_50275f7bdc3ac1::t_b91a442da88f57 243,945
+packages/desktop/src/renderer/services/i18n/i18n-keys.d.ts
+  s_50275f7bdc3ac1::t_3b5c054692c277 1420-1421
+packages/desktop/src/renderer/services/i18n/locales/de-DE/preview.json
+  s_50275f7bdc3ac1::t_e197125aa1c5f8 173
+packages/desktop/src/renderer/services/i18n/locales/es-ES/preview.json
+  s_50275f7bdc3ac1::t_ff4ccb92fac689 173
+packages/desktop/src/renderer/services/i18n/locales/fa-IR/preview.json
+  s_50275f7bdc3ac1::t_f06f4410d22c7c 173
+packages/desktop/src/renderer/services/i18n/locales/fr-FR/preview.json
+  s_50275f7bdc3ac1::t_3fd9df6509f4dc 173
+packages/desktop/src/renderer/services/i18n/locales/ja-JP/preview.json
+  s_50275f7bdc3ac1::t_02b50255a16d8a 173
+packages/desktop/src/renderer/services/i18n/locales/ko-KR/preview.json
+  s_50275f7bdc3ac1::t_c6ba1f3e8413a5 173
+packages/desktop/src/renderer/services/i18n/locales/pt-BR/preview.json
+  s_50275f7bdc3ac1::t_4e2269be449ad0 173
+packages/desktop/src/renderer/services/i18n/locales/ru-RU/preview.json
+  s_50275f7bdc3ac1::t_423905d5b22618 175
+packages/desktop/src/renderer/services/i18n/locales/tr-TR/preview.json
+  s_50275f7bdc3ac1::t_8370d086d58a2f 173
+packages/desktop/src/renderer/services/i18n/locales/uk-UA/preview.json
+  s_50275f7bdc3ac1::t_7caf832b545cc1 175
+packages/desktop/src/renderer/services/i18n/locales/zh-TW/preview.json
+  s_50275f7bdc3ac1::t_d0997c2cafc1df 173
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "5a6efe8bdd6b7429e90de58e2ed93ce63772405d",
+  "prompts": {},
+  "sessions": {
+    "s_50275f7bdc3ac1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4d2a0b5d-d24b-404a-828e-da1ef4889ae4",
+        "model": "glm-5.3"
+      },
+      "human_author": "MarvinZhang <zhangq95@chinatelecom.cn>"
+    }
+  }
+}
