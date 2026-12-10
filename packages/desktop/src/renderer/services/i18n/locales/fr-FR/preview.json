@@ -170,8 +170,7 @@
     "failed": "Impossible de recharger ce fichier",
     "confirmTitle": "Recharger et perdre les modifications non enregistrées ?",
     "confirmMessage": "Cet onglet contient des modifications non enregistrées. Recharger les remplacera par le contenu du disque.",
-    "discardAndRefresh": "Abandonner les modifications et actualiser",
-    "officeNotWired": "L'actualisation des documents Office n'est pas encore disponible — fermez puis rouvrez le fichier pour voir les modifications."
+    "discardAndRefresh": "Abandonner les modifications et actualiser"
   },
   "zoomIn": "Zoom avant",
   "zoomOut": "Zoom arrière",

@@ -57,6 +57,10 @@
   },
   "noTabs": "暂无标签页",
   "openInPanelTooltip": "在预览面板中查看",
+  "readTimedOut": {
+    "title": "正在读取该文件",
+    "detail": "文件存在，但读取耗时超出预期。点击刷新重试。"
+  },
   "mermaidTitle": "Mermaid 图表",
   "wavedromTitle": "WaveDrom 波形图",
   "oversized": {
@@ -170,8 +174,7 @@
     "failed": "无法重新加载该文件",
     "confirmTitle": "重新加载将丢失未保存的修改？",
     "confirmMessage": "该标签页有未保存的修改，重新加载会用磁盘上的内容覆盖它们。",
-    "discardAndRefresh": "放弃修改并刷新",
-    "officeNotWired": "Office 文档的刷新尚未接入——请关闭后重新打开文件以查看改动。"
+    "discardAndRefresh": "放弃修改并刷新"
   },
   "zoomIn": "放大",
   "zoomOut": "缩小",

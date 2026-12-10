@@ -17,6 +17,8 @@ import { listPersistedPreviewScopeKeys, previewScopeStorageKey, type PreviewScop
 import { peKey } from '@/renderer/pages/conversation/explorer/explorerModel';
 import { reflessTabKey } from './reflessTabKey';
 import { onPreviewWatchChange, reconcilePreviewWatch, resetPreviewWatch } from './previewWatchStore';
+import { subscribeCurrentProject } from '@/renderer/pages/conversation/explorer/currentProjectStore';
+import { upgradeFileRef } from '@/renderer/utils/file/previewPayload';
 
 /** DOM 片段数据结构 / DOM snippet data structure */
 export interface DomSnippet {
@@ -61,6 +63,11 @@ export interface PreviewMetadata {
   targetLine?: number; // 打开文件后定位到的目标行 / Target line to reveal after opening
   targetColumn?: number; // 打开文件后定位到的目标列 / Target column to reveal after opening
   missingFile?: boolean; // 文件不存在或无法读取 / Whether the referenced file is missing or unreadable
+  // 读取超时（文件存在但内容读取未在时限内完成）。与 missingFile 互斥：
+  // 显示"读取较慢/可重试"而非"文件不存在"。
+  // Read timed out (file exists, content did not arrive in time). Mutually
+  // exclusive with missingFile: shows "slow read, retry" instead of "not found".
+  readTimedOut?: boolean;
   favicon?: string; // 浏览器 tab 的站点图标 URL / Site icon URL for browser tabs
   agentActive?: boolean; // Agent 正在操作该浏览器 tab / Agent is currently driving this browser tab
 }
@@ -644,6 +651,38 @@ export const PreviewProvider: React.FC<{ children: React.ReactNode }> = ({ child
     reconcilePreviewWatch(tabs);
   }, [tabs]);
 
+  // Compensating ref upgrade: a file opened from a chat link upgrades its local
+  // ref to a project ref at open time, best-effort. When there was no current
+  // project at that moment (or the resolve request failed), the ref stays local
+  // — meaning no change signals and no dedup against the explorer's tab for the
+  // same file, forever. Re-run the upgrade whenever the project store changes:
+  // the write-back lands as a metadata change, which the watch reconciliation
+  // above picks up on its next pass over tabs.
+  useEffect(() => {
+    return subscribeCurrentProject(async () => {
+      const { getCurrentProject } = await import('@/renderer/pages/conversation/explorer/currentProjectStore');
+      const projectId = getCurrentProject();
+      if (!projectId) return;
+      for (const tab of tabsRef.current) {
+        const ref = tab.metadata?.fileRef;
+        if (ref?.kind !== 'local') continue;
+        // Only local refs that can be re-attributed are worth a round trip;
+        // skip missing files — #5's retry handles those separately.
+        if (tab.metadata?.missingFile) continue;
+        try {
+          const upgraded = await upgradeFileRef(ref, projectId);
+          if (upgraded !== ref) {
+            setTabs((prev) =>
+              prev.map((t) => (t.id === tab.id ? { ...t, metadata: { ...t.metadata, fileRef: upgraded } } : t))
+            );
+          }
+        } catch {
+          // Still best-effort: the tab keeps working, just without signals.
+        }
+      }
+    });
+  }, []);
+
   // 追踪是否正在保存（避免与流式更新冲突）/ Track if currently saving (to avoid conflicts with streaming updates)
   const savingFilesRef = useRef<Set<string>>(new Set());
 
@@ -1092,6 +1131,53 @@ export const PreviewProvider: React.FC<{ children: React.ReactNode }> = ({ child
       return false;
     }
   }, []);
+
+  // Missing-file retry: a file opened from a chat link the instant an agent
+  // wrote it can stat before the write landed, and the tab is then marked
+  // missingFile with no recovery path — even though the file appears moments
+  // later. Poll the same metadata call the open path used, with a short
+  // backoff, and swap the tab to live content on success. Gives up after 5
+  // tries; the user can still reopen the link manually after that.
+  const missingRetriedRef = useRef<Map<string, number>>(new Map());
+  useEffect(() => {
+    const missing = tabs.filter((t) => t.metadata?.missingFile);
+    if (missing.length === 0) return undefined;
+    const firstMissing = missing[0];
+    const retried = (missingRetriedRef.current.get(firstMissing.id) ?? 0) + 1;
+    if (retried > 5) return undefined;
+    missingRetriedRef.current.set(firstMissing.id, retried);
+
+    const timer = setTimeout(
+      () => {
+        const ref = firstMissing.metadata?.fileRef;
+        if (!ref) return;
+        void ipcBridge.fs.getContentMetadata
+          .invoke({ file: ref })
+          .then(() => {
+            // The file landed — re-read through the normal ref path and clear
+            // the flag. Content-free types (pdf/office) return false here;
+            // their renderers read their own sources on the next mount.
+            void reloadTabContent(firstMissing.id).then((ok) => {
+              if (!ok) return;
+              setTabs((prev) =>
+                prev.map((t) =>
+                  t.id === firstMissing.id ? { ...t, metadata: { ...t.metadata, missingFile: false } } : t
+                )
+              );
+            });
+          })
+          .catch(() => {
+            // Still missing — the next tabs change re-enters this effect for
+            // the next attempt (bounded by the retry counter above).
+          });
+      },
+      200 * retried * retried
+    );
+    return () => clearTimeout(timer);
+    // Deliberately keyed on tab ids + missing flags only: re-running on every
+    // content change would restart the timer for an unrelated reason.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tabs.map((t) => `${t.id}:${t.metadata?.missingFile ? 1 : 0}`).join('|'), reloadTabContent]);
 
   const saveContent = useCallback(
     async (tabId?: string) => {

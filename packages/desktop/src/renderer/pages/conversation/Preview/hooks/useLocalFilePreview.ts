@@ -8,7 +8,7 @@ import { localFileRef } from '@/common/types/chatFile';
 import type { LocalFileLinkReference } from '@/renderer/components/Markdown/markdownUtils';
 import { getContentTypeByExtension } from '@/renderer/pages/conversation/Preview/fileUtils';
 import { usePreviewContext } from '@/renderer/pages/conversation/Preview/context/PreviewContext';
-import { resolvePreviewPayload, upgradeFileRef } from '@/renderer/utils/file/previewPayload';
+import { isPreviewReadTimeout, resolvePreviewPayload, upgradeFileRef } from '@/renderer/utils/file/previewPayload';
 import { getCurrentProject } from '@/renderer/pages/conversation/explorer/currentProjectStore';
 import { useCallback } from 'react';
 
@@ -66,7 +66,12 @@ export const useLocalFilePreview = (workspace?: string) => {
           },
           { replace: true }
         );
-      } catch {
+      } catch (err) {
+        // A timed-out read is not a missing file: the stat succeeded, so the
+        // file exists and only the content read was slow. Marking it missing
+        // would tell the user a file they can see in their explorer does not
+        // exist. Show the timeout state instead; the refresh control can retry.
+        const timedOut = isPreviewReadTimeout(err);
         openPreview(
           '',
           contentType,
@@ -80,7 +85,8 @@ export const useLocalFilePreview = (workspace?: string) => {
             targetLine: reference?.line,
             targetColumn: reference?.column,
             editable: false,
-            missingFile: true,
+            missingFile: !timedOut,
+            readTimedOut: timedOut,
           },
           { replace: true }
         );

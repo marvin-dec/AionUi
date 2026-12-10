@@ -170,8 +170,7 @@
     "failed": "Bu dosya yeniden yüklenemedi",
     "confirmTitle": "Yeniden yükleyip kaydedilmemiş değişiklikler kaybedilsin mi?",
     "confirmMessage": "Bu sekmede kaydedilmemiş değişiklikler var. Yeniden yükleme onları diskteki içerikle değiştirir.",
-    "discardAndRefresh": "Değişiklikleri sil ve yenile",
-    "officeNotWired": "Office belgelerini yenileme henüz kullanılamıyor — değişiklikleri görmek için dosyayı kapatıp yeniden açın."
+    "discardAndRefresh": "Değişiklikleri sil ve yenile"
   },
   "zoomIn": "Yakınlaştır",
   "zoomOut": "Uzaklaştır",

@@ -9,6 +9,7 @@ import { downloadFileFromPath, downloadFileFromRef, downloadTextContent } from '
 import { formatFileSize } from '@/renderer/services/FileService';
 import { CONTENT_FREE_TYPES, formatSizeAboveLimit } from '@/renderer/utils/file/previewPayload';
 import { classifyPreviewError, previewErrorToI18nKey } from '@/renderer/utils/previewError';
+import { OFFICE_ERROR_I18N_KEYS } from '../viewers/OfficeWatchViewer';
 import { copyText } from '@/renderer/utils/ui/clipboard';
 import { isElectronDesktop } from '@/renderer/utils/platform';
 import { canCopyAbsolutePath, canRevealInFolder, previewTabPaths } from './previewTabPaths';
@@ -200,26 +201,46 @@ const PreviewPanel: React.FC = () => {
         return;
       }
 
-      // office documents are rendered by a separate process that does not watch the
-      // filesystem, so refreshing one means asking that process to re-read the file.
-      // Not wired yet — the endpoint exists (POST /api/{word|excel|ppt}-preview/refresh)
-      // but connecting it is a follow-up, so say so rather than appear to succeed.
+      // Office documents live in a separate watch process that does not watch the
+      // filesystem, so refreshing one is a backend round trip: POST /api/{doc}-preview/refresh
+      // re-issues officecli's /api/switch for the same file, which re-renders it and
+      // makes the embedded page reload itself.
       //
-      // When it is wired: the response is `ApiResponse<{ ok: boolean, error?: string }>`
-      // and `ok: false` comes back as HTTP 200. That is deliberate on the backend's part
-      // — a failed refresh still leaves the previous document being served, so the tab
-      // is not broken and an error status would overstate it. The consequence here is
-      // that the status code cannot tell success from failure: read `ok` from the body
-      // and report `error` through the office error path.
-      //
-      // Getting that wrong is worse than it looks. A 200 read as success shows the user
-      // nothing at all while the content stays stale, so they conclude the file really
-      // did not change — doubting their own memory rather than the software, which is
-      // the one failure mode no amount of retrying gets them out of.
-      const tabType = tabs.find((tab) => tab.id === tabId)?.content_type;
+      // `ok: false` comes back as HTTP 200 — deliberate on the backend's part: a
+      // failed refresh still leaves the previous document being served, so the tab
+      // is not broken and an error status would overstate it. The consequence is
+      // that the status code cannot tell success from failure: read `ok` from the
+      // body and report `error` through the office error path. A 200 read as
+      // success would show the user nothing while the content stays stale — they
+      // would doubt their memory rather than the software.
+      const tab = tabs.find((tab) => tab.id === tabId);
+      const tabType = tab?.content_type;
       if (tabType === 'word' || tabType === 'excel' || tabType === 'ppt') {
-        messageApi.info(t('preview.refresh.officeNotWired'));
-        return;
+        const fileRef = tab?.metadata?.fileRef;
+        const file_path = tab?.metadata?.file_path;
+        const bridge =
+          tabType === 'word'
+            ? ipcBridge.wordPreview
+            : tabType === 'excel'
+              ? ipcBridge.excelPreview
+              : ipcBridge.pptPreview;
+        try {
+          const result = await bridge.refresh.invoke({ file_path, file: fileRef });
+          clearTabUpdate(tabId);
+          if (result?.ok) return;
+          // OFFICECLI_NO_ACTIVE_PREVIEW: nothing is serving this document (the
+          // watch was closed server-side), so there is nothing to refresh — not
+          // an error worth alarming the user over. Other codes map to the same
+          // office error copy the viewer uses.
+          if (result?.error && result.error !== 'OFFICECLI_NO_ACTIVE_PREVIEW') {
+            const errorKey = OFFICE_ERROR_I18N_KEYS[result.error as keyof typeof OFFICE_ERROR_I18N_KEYS];
+            messageApi.error(t(errorKey ?? 'preview.refresh.failed'));
+          }
+          return;
+        } catch {
+          messageApi.error(t('preview.refresh.failed'));
+          return;
+        }
       }
 
       if (await reloadTabContent(tabId)) {
@@ -901,8 +922,27 @@ const PreviewPanel: React.FC = () => {
     </div>
   );
 
+  // 读取超时：文件存在（stat 已成功）但内容读取未在时限内到达。给出与
+  // "文件不存在"不同的文案 —— 否则用户会盯着资源管理器里明明存在的文件怀疑自己。
+  // Read timed out: the file exists (stat succeeded) but the content read was
+  // slow. Distinct copy from "not found" — otherwise the user doubts their own
+  // filesystem for a file they can see in the explorer.
+  const renderReadTimedOut = () => (
+    <div className='flex flex-1 flex-col items-center justify-center gap-10px px-24px text-center'>
+      <div className='text-15px font-medium text-t-primary'>
+        {t('preview.readTimedOut.title', { defaultValue: 'Still reading this file' })}
+      </div>
+      <div className='max-w-560px break-all text-12px leading-18px text-t-secondary'>
+        {t('preview.readTimedOut.detail', {
+          defaultValue: 'The file exists but reading it is taking longer than expected. Use refresh to retry.',
+        })}
+      </div>
+    </div>
+  );
+
   // 渲染预览内容 / Render preview content
   const renderContent = () => {
+    if (metadata?.readTimedOut) return renderReadTimedOut();
     if (metadata?.missingFile) return renderMissingFile();
     if (metadata?.oversized) return renderOversized();
     if (content_type === 'unsupported') return renderUnsupported();

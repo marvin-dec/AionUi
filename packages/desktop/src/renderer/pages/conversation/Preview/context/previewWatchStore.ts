@@ -35,6 +35,19 @@ let port: PreviewWatchPort | null = null;
 let current: Set<PeKey> = new Set();
 
 /**
+ * What `reconcilePreviewWatch` last decided the panel wants, independent of
+ * what the connection currently holds.
+ *
+ * The two diverge only across a reconnect: the backend dropped every
+ * subscription along with the old socket, while `current` still lists them.
+ * Diffing `want` against that stale `current` would produce an empty add set,
+ * so nothing would ever be re-declared — the panel's files would go silent
+ * (no amber refresh marks) until the user reopened a tab. Keeping the intent
+ * lets {@link onPreviewReconnect} replay it over the fresh connection.
+ */
+let wanted: Set<PeKey> = new Set();
+
+/**
  * What a watched directory reported.
  *
  * Two shapes rather than a name list, because a list cannot distinguish "these files
@@ -81,6 +94,7 @@ export const reconcilePreviewWatch = (tabs: readonly SubscribableTab[]): void =>
   if (!port) return;
 
   const want = deriveWatchTargets(tabs);
+  wanted = want;
   const { toAdd, toRemove } = reconcileDiff(want, current);
   if (toAdd.length === 0 && toRemove.length === 0) return;
 
@@ -103,6 +117,31 @@ export const resetPreviewWatch = (): void => {
     port.unsubscribe([...current].map(keyToRef));
   }
   current = new Set();
+  wanted = new Set();
+};
+
+/**
+ * Replay the panel's subscriptions over a fresh connection.
+ *
+ * Mirrors the explorer's reconnect handling (`current = ∅; re-declare`): the
+ * backend released every fs-watch when the old socket died, so the reported
+ * set is stale even though the tabs still want those directories. Reset
+ * `current` and re-send the full want set. Errors are swallowed for the same
+ * reason as in {@link reconcilePreviewWatch}: a lost signal costs an automatic
+ * refresh hint, never data.
+ */
+export const onPreviewReconnect = (): void => {
+  if (!port) return;
+  const refs = [...wanted].map(keyToRef);
+  // Record the replayed intent BEFORE awaiting, mirroring reconcilePreviewWatch:
+  // `current` must equal what was just (re-)declared, or the next reconcile pass
+  // would diff against an empty set and subscribe the same directories twice.
+  current = new Set(wanted);
+  if (refs.length > 0) {
+    void port.subscribe(refs).catch(() => {
+      // Signal lost on the fresh connection; manual refresh unaffected.
+    });
+  }
 };
 
 /** Directories currently subscribed. Exposed for assertions. */

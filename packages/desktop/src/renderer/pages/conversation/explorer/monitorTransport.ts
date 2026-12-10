@@ -19,6 +19,7 @@ import { applyMonitorNotification, configureExplorerStore, onReconnect } from '.
 import {
   configurePreviewWatch,
   notifyPreviewWatchChange,
+  onPreviewReconnect,
   type PreviewChangeSignal,
 } from '../Preview/context/previewWatchStore';
 import type { MonitorTransport } from './monitorClient';
@@ -152,7 +153,13 @@ export function initExplorerRuntime(): MonitorClient {
   const monitor = new MonitorClient({
     transport,
     onNotification: dispatchMonitorNotification,
-    onReconnect,
+    onReconnect: () => {
+      onReconnect();
+      // The preview panel's subscriptions died with the old socket too — the
+      // explorer's reconnect only re-declares its own. Replay the panel's want
+      // set or its open tabs silently stop receiving change signals.
+      onPreviewReconnect();
+    },
   });
   client = monitor;
 

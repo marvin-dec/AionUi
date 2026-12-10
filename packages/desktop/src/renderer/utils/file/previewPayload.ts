@@ -54,6 +54,23 @@ const IMAGE_PREVIEW_MAX_BYTES = 20 * 1024 * 1024;
 const TEXT_READ_TIMEOUT_MS = 5000;
 
 /**
+ * Marker error for a read that exceeded {@link TEXT_READ_TIMEOUT_MS} — the file
+ * exists (the stat succeeded) but its content did not arrive in time. Callers
+ * must not treat this as "missing file": showing "not found" for a slow read
+ * makes the user doubt their own filesystem rather than the read.
+ */
+export class PreviewReadTimeoutError extends Error {
+  constructor() {
+    super('Preview file read timed out');
+    this.name = 'PreviewReadTimeoutError';
+  }
+}
+
+/** Whether an error thrown by {@link resolvePreviewPayload} is a read timeout. */
+export const isPreviewReadTimeout = (err: unknown): err is PreviewReadTimeoutError =>
+  err instanceof PreviewReadTimeoutError;
+
+/**
  * Types rendered without reading content: pdf loads from the stream URL, office
  * resolves the ref server-side for its own watch, and `unsupported` has nothing to
  * render at all (it shows an explanation plus the escape hatch). They carry no
@@ -190,7 +207,7 @@ export const resolvePreviewPayload = async (
 
   const content = await Promise.race([
     ipcBridge.fs.readContent.invoke({ file: fileRef, encoding: 'utf8' }),
-    new Promise<never>((_, reject) => setTimeout(() => reject(new Error('File read timeout')), TEXT_READ_TIMEOUT_MS)),
+    new Promise<never>((_, reject) => setTimeout(() => reject(new PreviewReadTimeoutError()), TEXT_READ_TIMEOUT_MS)),
   ]);
   return { ...base, content: content ?? '' };
 };

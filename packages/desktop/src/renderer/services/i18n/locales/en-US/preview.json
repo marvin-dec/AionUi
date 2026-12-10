@@ -57,6 +57,10 @@
   },
   "noTabs": "No tabs open",
   "openInPanelTooltip": "View in preview panel",
+  "readTimedOut": {
+    "title": "Still reading this file",
+    "detail": "The file exists but reading it is taking longer than expected. Use refresh to retry."
+  },
   "mermaidTitle": "Mermaid Diagram",
   "wavedromTitle": "WaveDrom Diagram",
   "oversized": {
@@ -170,8 +174,7 @@
     "failed": "Could not reload this file",
     "confirmTitle": "Reload and lose unsaved changes?",
     "confirmMessage": "This tab has unsaved changes. Reloading replaces them with what is on disk.",
-    "discardAndRefresh": "Discard changes and reload",
-    "officeNotWired": "Refreshing Office documents is not available yet — close and reopen the file to see changes."
+    "discardAndRefresh": "Discard changes and reload"
   },
   "zoomIn": "Zoom in",
   "zoomOut": "Zoom out",

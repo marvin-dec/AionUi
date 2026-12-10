@@ -62,7 +62,9 @@ const I18N_KEYS = {
   },
 } as const;
 
-const OFFICE_ERROR_I18N_KEYS: Record<OfficeWatchErrorCode, string> = {
+// Kept in sync with the backend's office refresh/start error codes. Exported
+// for the preview panel's office refresh path, which surfaces the same codes.
+export const OFFICE_ERROR_I18N_KEYS: Record<OfficeWatchErrorCode, string> = {
   OFFICECLI_NOT_FOUND: 'preview.office.errors.officecliNotFound',
   OFFICECLI_INSTALL_FAILED: 'preview.office.errors.installFailed',
   OFFICECLI_PORT_TIMEOUT: 'preview.office.errors.portTimeout',

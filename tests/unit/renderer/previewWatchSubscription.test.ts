@@ -28,6 +28,7 @@ import {
   configurePreviewWatch,
   currentPreviewWatchTargets,
   notifyPreviewWatchChange,
+  onPreviewReconnect,
   onPreviewWatchChange,
   reconcilePreviewWatch,
   resetPreviewWatch,
@@ -196,6 +197,61 @@ describe('reconcilePreviewWatch', () => {
     configurePreviewWatch(null);
     reconcilePreviewWatch([projectTab('peA', 'src/a.ts')]);
     expect(currentPreviewWatchTargets().size).toBe(0);
+  });
+});
+
+describe('onPreviewReconnect', () => {
+  const port = { subscribe: vi.fn(async () => ({ snapshots: [] })), unsubscribe: vi.fn() };
+
+  beforeEach(() => {
+    port.subscribe.mockClear();
+    port.unsubscribe.mockClear();
+    configurePreviewWatch(port);
+    resetPreviewWatch();
+    port.unsubscribe.mockClear();
+  });
+
+  // The backend released every subscription when the old socket died. Without
+  // the replay, tabs stay open wanting signals that never come, and the panel
+  // stops noticing external edits — silently, with no error anywhere.
+  it('re-declares the full want set over the fresh connection', () => {
+    reconcilePreviewWatch([projectTab('peA', 'src/a.ts'), projectTab('peB', 'lib/b.ts')]);
+    port.subscribe.mockClear(); // the original subscribe is not what we assert here
+
+    onPreviewReconnect();
+
+    expect(port.subscribe).toHaveBeenCalledTimes(1);
+    expect(port.subscribe.mock.calls[0][0]).toEqual([
+      { pe_id: 'peA', relative_path: 'src' },
+      { pe_id: 'peB', relative_path: 'lib' },
+    ]);
+    expect(currentPreviewWatchTargets().size).toBe(2);
+  });
+
+  it('keeps a later reconcile from re-subscribing what reconnect already declared', () => {
+    reconcilePreviewWatch([projectTab('peA', 'src/a.ts')]);
+    onPreviewReconnect();
+    port.subscribe.mockClear();
+
+    // Unchanged tabs produce a new array but the same want set; the diff
+    // against the replayed subscriptions must be empty.
+    reconcilePreviewWatch(Array.from([projectTab('peA', 'src/a.ts')]));
+
+    expect(port.subscribe).not.toHaveBeenCalled();
+  });
+
+  it('is a no-op when nothing was wanted before the reconnect', () => {
+    onPreviewReconnect();
+    expect(port.subscribe).not.toHaveBeenCalled();
+    expect(currentPreviewWatchTargets().size).toBe(0);
+  });
+
+  it('survives a replay subscribe that rejects', async () => {
+    reconcilePreviewWatch([projectTab('peA', 'src/a.ts')]);
+    port.subscribe.mockRejectedValueOnce(new Error('fresh socket not ready'));
+
+    expect(() => onPreviewReconnect()).not.toThrow();
+    await Promise.resolve();
   });
 });
 
