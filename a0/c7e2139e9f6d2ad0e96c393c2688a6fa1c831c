@@ -1,0 +1,19 @@
+.github/workflows/build-my-version.yml
+  s_50275f7bdc3ac1::t_5dc7d92bdd7457 171,181,186,196,218,403-406,443,525,535,540,551
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "a0c7e2139e9f6d2ad0e96c393c2688a6fa1c831c",
+  "prompts": {},
+  "sessions": {
+    "s_50275f7bdc3ac1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4d2a0b5d-d24b-404a-828e-da1ef4889ae4",
+        "model": "unknown"
+      },
+      "human_author": "MarvinZhang <zhangq95@chinatelecom.cn>"
+    }
+  }
+}
