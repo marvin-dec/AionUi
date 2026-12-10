@@ -1,0 +1,21 @@
+packages/desktop/src/renderer/pages/conversation/Preview/context/PreviewContext.tsx
+  s_50275f7bdc3ac1::t_1b74954e1d2738 20
+  s_50275f7bdc3ac1::t_16d6d9d6e7e76e 1116-1117,1122-1123
+  s_50275f7bdc3ac1::t_07d2eff3ac1362 1118-1121
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "9c0d66bffe253250281318d4ddc8b27e5b31d4a4",
+  "prompts": {},
+  "sessions": {
+    "s_50275f7bdc3ac1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4d2a0b5d-d24b-404a-828e-da1ef4889ae4",
+        "model": "glm-5.3"
+      },
+      "human_author": "MarvinZhang <zhangq95@chinatelecom.cn>"
+    }
+  }
+}
