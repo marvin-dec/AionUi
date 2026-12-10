@@ -1,0 +1,39 @@
+packages/desktop/src/renderer/services/i18n/locales/de-DE/preview.json
+  s_50275f7bdc3ac1::t_f41d200c08c0c0 178-182
+packages/desktop/src/renderer/services/i18n/locales/es-ES/preview.json
+  s_50275f7bdc3ac1::t_e5d96cdfbf0df5 178-182
+packages/desktop/src/renderer/services/i18n/locales/fa-IR/preview.json
+  s_50275f7bdc3ac1::t_45c47d6e472010 178-182
+packages/desktop/src/renderer/services/i18n/locales/fr-FR/preview.json
+  s_50275f7bdc3ac1::t_56d0b3da4a7be4 178-182
+packages/desktop/src/renderer/services/i18n/locales/ja-JP/preview.json
+  s_50275f7bdc3ac1::t_708f6d9a54cea3 178-182
+packages/desktop/src/renderer/services/i18n/locales/ko-KR/preview.json
+  s_50275f7bdc3ac1::t_5824bbe193f40f 178-182
+packages/desktop/src/renderer/services/i18n/locales/pt-BR/preview.json
+  s_50275f7bdc3ac1::t_b737606ca09754 178-182
+packages/desktop/src/renderer/services/i18n/locales/ru-RU/preview.json
+  s_50275f7bdc3ac1::t_ced1251ef77dd4 180-184
+packages/desktop/src/renderer/services/i18n/locales/tr-TR/preview.json
+  s_50275f7bdc3ac1::t_df51160c89f03b 178-182
+packages/desktop/src/renderer/services/i18n/locales/uk-UA/preview.json
+  s_50275f7bdc3ac1::t_671bcd18366897 180-184
+packages/desktop/src/renderer/services/i18n/locales/zh-TW/preview.json
+  s_50275f7bdc3ac1::t_45198ed304fef3 178-182
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "3f3eedd556fd7028f94563f848cf2e9efea61cd3",
+  "prompts": {},
+  "sessions": {
+    "s_50275f7bdc3ac1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4d2a0b5d-d24b-404a-828e-da1ef4889ae4",
+        "model": "unknown"
+      },
+      "human_author": "MarvinZhang <zhangq95@chinatelecom.cn>"
+    }
+  }
+}
