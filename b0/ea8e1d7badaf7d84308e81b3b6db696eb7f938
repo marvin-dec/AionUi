@@ -1,0 +1,22 @@
+tests/unit/renderer/usePreviewLauncherJoinGuard.test.ts
+  s_50275f7bdc3ac1::t_3859c58132d0eb 1-44
+packages/desktop/src/renderer/hooks/file/usePreviewLauncher.ts
+  s_50275f7bdc3ac1::t_83d526faa2f474 12
+  s_50275f7bdc3ac1::t_5974673e954ef9 80-86,91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "b0ea8e1d7badaf7d84308e81b3b6db696eb7f938",
+  "prompts": {},
+  "sessions": {
+    "s_50275f7bdc3ac1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4d2a0b5d-d24b-404a-828e-da1ef4889ae4",
+        "model": "glm-5.3"
+      },
+      "human_author": "MarvinZhang <zhangq95@chinatelecom.cn>"
+    }
+  }
+}
