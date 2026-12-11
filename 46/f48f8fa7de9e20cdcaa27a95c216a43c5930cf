@@ -1,0 +1,48 @@
+packages/desktop/src/renderer/pages/conversation/Preview/components/viewers/OfficeWatchViewer.tsx
+  s_50275f7bdc3ac1::t_3a215ee5ab1cf1 23-25
+  s_50275f7bdc3ac1::t_f67de00750690c 70-72,78-80
+packages/desktop/src/renderer/services/i18n/i18n-keys.d.ts
+  s_50275f7bdc3ac1::t_da0fdbb4fb5aea 1383-1384,1390
+packages/desktop/src/renderer/services/i18n/locales/de-DE/preview.json
+  s_50275f7bdc3ac1::t_bf97f8d638c434 85-88
+packages/desktop/src/renderer/services/i18n/locales/en-US/preview.json
+  s_50275f7bdc3ac1::t_e11d0de9c6dc27 89-92
+packages/desktop/src/renderer/services/i18n/locales/es-ES/preview.json
+  s_50275f7bdc3ac1::t_a6db942a0cca22 85-88
+packages/desktop/src/renderer/services/i18n/locales/fa-IR/preview.json
+  s_50275f7bdc3ac1::t_841fcce7601413 85-88
+packages/desktop/src/renderer/services/i18n/locales/fr-FR/preview.json
+  s_50275f7bdc3ac1::t_ef54f166b09611 85-88
+packages/desktop/src/renderer/services/i18n/locales/ja-JP/preview.json
+  s_50275f7bdc3ac1::t_3a29dd0558c0fb 85-88
+packages/desktop/src/renderer/services/i18n/locales/ko-KR/preview.json
+  s_50275f7bdc3ac1::t_0dabf9798b5e40 85-88
+packages/desktop/src/renderer/services/i18n/locales/pt-BR/preview.json
+  s_50275f7bdc3ac1::t_d829de07cdfd20 85-88
+packages/desktop/src/renderer/services/i18n/locales/ru-RU/preview.json
+  s_50275f7bdc3ac1::t_e5a60cafa668f8 87-90
+packages/desktop/src/renderer/services/i18n/locales/tr-TR/preview.json
+  s_50275f7bdc3ac1::t_7ff431820decad 85-88
+packages/desktop/src/renderer/services/i18n/locales/uk-UA/preview.json
+  s_50275f7bdc3ac1::t_6c1e9dffae476c 87-90
+packages/desktop/src/renderer/services/i18n/locales/zh-CN/preview.json
+  s_50275f7bdc3ac1::t_de8235ea1e445d 89-92
+packages/desktop/src/renderer/services/i18n/locales/zh-TW/preview.json
+  s_50275f7bdc3ac1::t_b97118917c666a 85-88
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "46f48f8fa7de9e20cdcaa27a95c216a43c5930cf",
+  "prompts": {},
+  "sessions": {
+    "s_50275f7bdc3ac1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4d2a0b5d-d24b-404a-828e-da1ef4889ae4",
+        "model": "glm-5.3"
+      },
+      "human_author": "MarvinZhang <zhangq95@chinatelecom.cn>"
+    }
+  }
+}
