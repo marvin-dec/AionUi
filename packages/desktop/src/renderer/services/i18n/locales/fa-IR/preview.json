@@ -82,7 +82,10 @@
       "installFailed": "نصب خودکار officecli ناموفق بود. لاگ‌های بک‌اند را بررسی کنید و دوباره تلاش کنید.",
       "portTimeout": "سرویس پیش‌نمایش شروع شد اما به‌موقع آماده نشد. دوباره تلاش کنید.",
       "startFailed": "شروع سرویس پیش‌نمایش Office ناموفق بود.",
-      "outsideSandbox": "این فایل خارج از سندباکس پروژه فعلی است."
+      "outsideSandbox": "این فایل خارج از سندباکس پروژه فعلی است.",
+      "fileNotFound": "officecli could not find the file; it may have been moved or deleted.",
+      "alreadyWatched": "The document is held by another preview process. Retry shortly.",
+      "unsupportedFile": "officecli does not support this file format."
     },
     "serverInstall": {
       "hint": "AionUi روی سرور اجرا می‌شود. مؤلفه پیش‌نمایش را روی همان سرور نصب کنید، سپس دوباره تلاش کنید:",

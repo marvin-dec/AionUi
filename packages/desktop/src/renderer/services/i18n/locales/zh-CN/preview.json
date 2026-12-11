@@ -86,7 +86,10 @@
       "installFailed": "自动安装 officecli 失败，请检查后端日志后重试。",
       "portTimeout": "预览服务启动后未在预期时间内就绪，请重试。",
       "startFailed": "启动 Office 预览服务失败。",
-      "outsideSandbox": "该文件不在当前项目沙箱范围内。"
+      "outsideSandbox": "该文件不在当前项目沙箱范围内。",
+      "fileNotFound": "officecli 找不到该文件，可能已被移动或删除。",
+      "alreadyWatched": "该文档已由其他预览进程占用，请稍后重试。",
+      "unsupportedFile": "officecli 不支持该文件格式。"
     },
     "serverInstall": {
       "hint": "AionUi 运行在服务器上，预览组件需要安装在该服务器上。请在服务器执行以下命令后重试：",

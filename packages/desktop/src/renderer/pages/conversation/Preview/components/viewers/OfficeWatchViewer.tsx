@@ -20,6 +20,9 @@ type OfficeWatchErrorCode =
   | 'OFFICECLI_INSTALL_FAILED'
   | 'OFFICECLI_PORT_TIMEOUT'
   | 'OFFICECLI_START_FAILED'
+  | 'OFFICECLI_FILE_NOT_FOUND'
+  | 'OFFICECLI_ALREADY_WATCHED'
+  | 'OFFICECLI_UNSUPPORTED_FILE'
   | 'PATH_OUTSIDE_SANDBOX';
 
 const BRIDGE = {
@@ -64,11 +67,17 @@ const I18N_KEYS = {
 
 // Kept in sync with the backend's office refresh/start error codes. Exported
 // for the preview panel's office refresh path, which surfaces the same codes.
+// The switch-rejection codes (FILE_NOT_FOUND / ALREADY_WATCHED / UNSUPPORTED_FILE)
+// are only produced by force_reload today, but share the mapping so any future
+// start-path reuse renders the same copy.
 export const OFFICE_ERROR_I18N_KEYS: Record<OfficeWatchErrorCode, string> = {
   OFFICECLI_NOT_FOUND: 'preview.office.errors.officecliNotFound',
   OFFICECLI_INSTALL_FAILED: 'preview.office.errors.installFailed',
   OFFICECLI_PORT_TIMEOUT: 'preview.office.errors.portTimeout',
   OFFICECLI_START_FAILED: 'preview.office.errors.startFailed',
+  OFFICECLI_FILE_NOT_FOUND: 'preview.office.errors.fileNotFound',
+  OFFICECLI_ALREADY_WATCHED: 'preview.office.errors.alreadyWatched',
+  OFFICECLI_UNSUPPORTED_FILE: 'preview.office.errors.unsupportedFile',
   PATH_OUTSIDE_SANDBOX: 'preview.office.errors.outsideSandbox',
 };
 

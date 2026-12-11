@@ -84,7 +84,10 @@
       "installFailed": "Не вдалося автоматично встановити officecli. Перевірте логи бекенда й спробуйте ще раз.",
       "portTimeout": "Сервіс попереднього перегляду запущено, але він не став готовим вчасно. Повторіть спробу.",
       "startFailed": "Не вдалося запустити сервіс попереднього перегляду Office.",
-      "outsideSandbox": "Цей файл знаходиться поза межами поточної пісочниці проєкту."
+      "outsideSandbox": "Цей файл знаходиться поза межами поточної пісочниці проєкту.",
+      "fileNotFound": "officecli could not find the file; it may have been moved or deleted.",
+      "alreadyWatched": "The document is held by another preview process. Retry shortly.",
+      "unsupportedFile": "officecli does not support this file format."
     },
     "serverInstall": {
       "hint": "AionUi працює на сервері. Компонент попереднього перегляду потрібно встановити на цьому сервері. Виконайте на сервері таку команду та повторіть спробу:",

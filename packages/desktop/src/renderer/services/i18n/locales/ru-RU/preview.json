@@ -84,7 +84,10 @@
       "installFailed": "Не удалось автоматически установить officecli. Проверьте логи бэкенда и повторите попытку.",
       "portTimeout": "Сервис предпросмотра запустился, но не стал готов вовремя. Повторите попытку.",
       "startFailed": "Не удалось запустить сервис предпросмотра Office.",
-      "outsideSandbox": "Этот файл находится вне текущей песочницы проекта."
+      "outsideSandbox": "Этот файл находится вне текущей песочницы проекта.",
+      "fileNotFound": "officecli could not find the file; it may have been moved or deleted.",
+      "alreadyWatched": "The document is held by another preview process. Retry shortly.",
+      "unsupportedFile": "officecli does not support this file format."
     },
     "serverInstall": {
       "hint": "AionUi работает на сервере. Компонент предпросмотра должен быть установлен на этом сервере. Выполните на сервере следующую команду и повторите попытку:",

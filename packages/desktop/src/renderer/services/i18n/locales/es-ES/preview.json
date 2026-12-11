@@ -82,7 +82,10 @@
       "installFailed": "Error al instalar officecli automáticamente. Revisa los registros del backend y reintenta.",
       "portTimeout": "El servicio de vista previa inició pero no estuvo listo a tiempo. Reintenta.",
       "startFailed": "Error al iniciar el servicio de vista previa de Office.",
-      "outsideSandbox": "Este archivo está fuera del sandbox del proyecto actual."
+      "outsideSandbox": "Este archivo está fuera del sandbox del proyecto actual.",
+      "fileNotFound": "officecli could not find the file; it may have been moved or deleted.",
+      "alreadyWatched": "The document is held by another preview process. Retry shortly.",
+      "unsupportedFile": "officecli does not support this file format."
     },
     "serverInstall": {
       "hint": "AionUi se está ejecutando en un servidor. Instala el componente de vista previa en ese servidor y reintenta:",
