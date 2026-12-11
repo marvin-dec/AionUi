@@ -9,6 +9,7 @@ import { localFileRef } from '@/common/types/chatFile';
 import type { PreviewContentType } from '@/common/types/office/preview';
 import { useConversationContextSafe } from '@/renderer/hooks/context/ConversationContext';
 import { usePreviewContext } from '@/renderer/pages/conversation/Preview';
+import { isAbsoluteMessageFilePath } from '@/renderer/pages/conversation/Messages/components/fileMarker';
 import { resolvePreviewPayload, upgradeFileRef } from '@/renderer/utils/file/previewPayload';
 import { getCurrentProject } from '@/renderer/pages/conversation/explorer/currentProjectStore';
 import { classifyPreviewError, type PreviewErrorKind } from '@/renderer/utils/previewError';
@@ -76,12 +77,18 @@ export const usePreviewLauncher = () => {
 
       // 路径解析 / Path resolution
       // 优先使用工作区 + 相对路径拼接绝对路径 / Prefer workspace + relative path to build absolute path
-      const absolutePath = workspace && relativePath ? joinPath(workspace, relativePath) : undefined;
+      // Only a genuinely relative path may be joined: an agent-reported absolute path
+      // (a file outside the workspace, e.g. a Write into the user's vault) concatenated
+      // onto the workspace produces an unopenable "D:/ws/E:/vault/x.md" identity. The
+      // tab then opens on optimistic diff content, but every later re-read — refresh —
+      // 404s, and the user sees "could not reload" for a file that exists.
+      const joinable = relativePath && !isAbsoluteMessageFilePath(relativePath);
+      const absolutePath = workspace && joinable ? joinPath(workspace, relativePath) : undefined;
       const resolvedPath = absolutePath || originalPath || relativePath || undefined;
       // Backend-host absolute path (agent workspace file, no pe identity) → a Local
       // ChatFileRef for content I/O over /api/fs/content. Only when we have an
       // absolute-ish path to read (a bare relativePath can't resolve on the backend).
-      const readPath = absolutePath || originalPath;
+      const readPath = absolutePath || originalPath || (joinable ? undefined : relativePath);
       // Upgraded to a project identity where possible, so a file opened from a tool
       // card and the same file opened from the explorer are one tab, and this one can
       // receive change signals too.
