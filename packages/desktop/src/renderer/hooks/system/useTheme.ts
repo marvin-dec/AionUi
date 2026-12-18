@@ -10,7 +10,7 @@ import { resolveActiveTheme } from '@/common/theme/resolveTheme';
 import { applyTheme, seedElectronTheme, setActiveTheme } from '@/renderer/utils/theme/applyTheme';
 import { getSystemPrefersDark } from '@/renderer/utils/theme/systemAppearance';
 import { startSystemThemeWatcher } from '@/renderer/utils/theme/systemThemeWatcher';
-import { BUILTIN_THEMES } from '@renderer/theme/builtinThemes';
+import { BUILTIN_THEMES, loadBuiltinThemeCss } from '@renderer/theme/builtinThemes';
 import { LIGHT_THEME_ID } from '@/common/theme/constants';
 import type { Theme } from '@/common/theme/types';
 import { useCallback, useEffect, useState } from 'react';
@@ -32,6 +32,9 @@ function getPersistedActiveId(): string {
 async function initActiveTheme(): Promise<Theme> {
   try {
     await configService.whenReady();
+    // A persisted builtin with a lazy skin (执笔) must load its CSS before the
+    // resolve, or the app would boot into it without the skin until re-selected.
+    await loadBuiltinThemeCss();
     const activeId = getPersistedActiveId();
     const userThemes = (configService.get('theme.userThemes') as Theme[]) ?? [];
     const resolved = resolveActiveTheme(activeId, [...BUILTIN_THEMES, ...userThemes], getSystemPrefersDark());

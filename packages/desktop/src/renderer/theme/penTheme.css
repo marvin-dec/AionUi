@@ -1,0 +1,254 @@
+/*
+ * 「执笔」内置主题 · 浅色 · 暖褐灰 Taupe 色系
+ * 取自 WorkBuddy「执笔」主题最终生效色值。
+ * 经 processCustomCss 注入（声明自动追加 !important）。
+ */
+
+/* AionUI 语义 Token */
+:root {
+  --aou-1: #f3f2f2;
+  --aou-2: #e8e6e5;
+  --aou-3: #d9d7d6;
+  --aou-4: #c6c2c1;
+  --aou-5: #a8a29f;
+  --aou-6: #8a827e;
+  --aou-7: #696260;
+  --aou-8: #524845;
+  --aou-9: #423b39;
+  --aou-10: #2a2523;
+
+  --bg-base: #fdfdfd;
+  --bg-1: #fdfdfd;
+  --bg-2: #f9f9f9;
+  --bg-3: #eceaea;
+  --bg-4: #e4e3e2;
+  --bg-5: #d5d2d1;
+  --bg-6: #c6c2c1;
+  --bg-8: #7d7572;
+  --bg-9: #5e5451;
+  --bg-10: #423b39;
+  --bg-hover: #dddada;
+  --bg-active: #d4d1d0;
+
+  --text-primary: #423b39;
+  --color-text-1: #423b39;
+  --text-secondary: #5e5451;
+  --text-disabled: #b7b1ae;
+  --text-0: #423b39;
+  --text-white: #ffffff;
+
+  --primary: #696260;
+  --success: #655b4e;
+  --warning: #e6c029;
+  --danger: #d93a33;
+  --info: #7b766f;
+
+  --border-base: #e6e4e3;
+  --border-light: #f3f2f2;
+  --border-special: #d5d2d1;
+  --brand: #696260;
+  --brand-light: #f3f2f2;
+  --brand-hover: #524845;
+
+  --message-user-bg: #f1f0ef;
+  --message-tips-bg: #f7f6f6;
+  --workspace-btn-bg: #e4e3e2;
+  --thought-gradient: linear-gradient(90deg, #f9f9f9 0%, #f3f2f2 100%);
+  --color-guid-agent-bar: #e8e6e5;
+
+  --fill: #f3f2f2;
+  --fill-0: #ffffff;
+  --fill-white-to-black: #ffffff;
+  --inverse: #ffffff;
+  --dialog-fill-0: #ffffff;
+
+  /* Tooltip 浮层为深褐白字，非近白 */
+  --aion-overlay-bg: #56504f;
+  --aion-overlay-text: #ffffff;
+  --aion-overlay-border: #56504f;
+  --aion-overlay-shadow: 0 8px 24px rgba(86, 80, 79, 0.28);
+}
+
+/* Arco 组件变量 */
+body[arco-theme='light'],
+body:not([arco-theme='dark']) {
+  --color-primary-1: #f7f5f4;
+  --color-primary-2: #efecea;
+  --color-primary-3: #e4e0dd;
+  --color-primary-4: #cfc9c5;
+  --color-primary-5: #8a7f78;
+  --color-primary-6: #696260;
+  --color-primary-7: #524845;
+  --color-primary-8: #423b39;
+  --color-primary-9: #2f2927;
+  --color-primary-10: #1f1b1a;
+  --color-primary-light-1: #f7f5f4;
+  --color-primary-light-2: #efecea;
+  --color-primary-light-3: #e4e0dd;
+  --color-primary-light-4: #cfc9c5;
+  --color-primary: #696260;
+  --primary-1: 247 245 244;
+  --primary-2: 239 236 234;
+  --primary-3: 228 224 221;
+  --primary-4: 207 201 197;
+  --primary-5: 138 127 120;
+  --primary-6: 105 98 96;
+  --primary-7: 82 72 69;
+  --primary-8: 66 59 57;
+  --primary-9: 47 41 39;
+  --primary-10: 31 27 26;
+  --color-success-1: #f5f4f0;
+  --color-success-2: #eae8df;
+  --color-success-3: #d9d5c6;
+  --color-success-4: #c4bda4;
+  --color-success-5: #a99f7c;
+  --color-success-6: #8b805b;
+  --color-success-7: #6f6547;
+  --color-success-8: #655b4e;
+  --color-success-9: #4e463b;
+  --color-success-10: #353028;
+  --color-success-light-1: #f5f4f0;
+  --color-success-light-2: #eae8df;
+  --color-success-light-3: #d9d5c6;
+  --color-success-light-4: #c4bda4;
+  --color-success: #655b4e;
+  --success-1: 245 244 240;
+  --success-2: 234 232 223;
+  --success-3: 217 213 198;
+  --success-4: 196 189 164;
+  --success-5: 169 159 124;
+  --success-6: 139 128 91;
+  --success-7: 111 101 71;
+  --success-8: 101 91 78;
+  --success-9: 78 70 59;
+  --success-10: 53 48 40;
+  --color-warning-1: #fdf9ec;
+  --color-warning-2: #fbf1cf;
+  --color-warning-3: #f7e3a1;
+  --color-warning-4: #f0d06b;
+  --color-warning-5: #e6c029;
+  --color-warning-6: #d4a017;
+  --color-warning-7: #b8860b;
+  --color-warning-8: #95700d;
+  --color-warning-9: #6f5310;
+  --color-warning-10: #4a3810;
+  --color-warning-light-1: #fdf9ec;
+  --color-warning-light-2: #fbf1cf;
+  --color-warning-light-3: #f7e3a1;
+  --color-warning-light-4: #f0d06b;
+  --color-warning: #d4a017;
+  --warning-1: 253 249 236;
+  --warning-2: 251 241 207;
+  --warning-3: 247 227 161;
+  --warning-4: 240 208 107;
+  --warning-5: 230 192 41;
+  --warning-6: 212 160 23;
+  --warning-7: 184 134 11;
+  --warning-8: 149 112 13;
+  --warning-9: 111 83 16;
+  --warning-10: 74 56 16;
+  --color-danger-1: #fff2f1;
+  --color-danger-2: #ffe0dd;
+  --color-danger-3: #ffc0bc;
+  --color-danger-4: #ff9a94;
+  --color-danger-5: #ff7a72;
+  --color-danger-6: #ff5a52;
+  --color-danger-7: #e84840;
+  --color-danger-8: #d93a33;
+  --color-danger-9: #b32d27;
+  --color-danger-10: #8a221d;
+  --color-danger-light-1: #fff2f1;
+  --color-danger-light-2: #ffe0dd;
+  --color-danger-light-3: #ffc0bc;
+  --color-danger-light-4: #ff9a94;
+  --color-danger: #d93a33;
+  --danger-1: 255 242 241;
+  --danger-2: 255 224 221;
+  --danger-3: 255 192 188;
+  --danger-4: 255 154 148;
+  --danger-5: 255 122 114;
+  --danger-6: 255 90 82;
+  --danger-7: 232 72 64;
+  --danger-8: 217 58 51;
+  --danger-9: 179 45 39;
+  --danger-10: 138 34 29;
+  --color-link-1: #f7f5f4;
+  --color-link-2: #efecea;
+  --color-link-3: #e4e0dd;
+  --color-link-4: #d6d0cb;
+  --color-link-5: #c1b9b3;
+  --color-link-6: #a79c95;
+  --color-link-7: #8a7f78;
+  --color-link-8: #6d615d;
+  --color-link-9: #574c49;
+  --color-link-10: #3e3735;
+  --color-link-light-1: #f7f5f4;
+  --color-link-light-2: #efecea;
+  --color-link-light-3: #e4e0dd;
+  --color-link-light-4: #d6d0cb;
+  --color-link: #6d615d;
+  --link-1: 247 245 244;
+  --link-2: 239 236 234;
+  --link-3: 228 224 221;
+  --link-4: 214 208 203;
+  --link-5: 193 185 179;
+  --link-6: 167 156 149;
+  --link-7: 138 127 120;
+  --link-8: 109 97 93;
+  --link-9: 87 76 73;
+  --link-10: 62 55 53;
+  --color-text-1: #423b39;
+  --color-text-2: #5e5451;
+  --color-text-3: #7d7572;
+  --color-text-4: #b7b1ae;
+  --color-fill-1: #f8f7f7;
+  --color-fill-2: #f3f2f2;
+  --color-fill-3: #ecebeb;
+  --color-fill-4: #e4e3e2;
+  --color-border-1: #e6e4e3;
+  --color-border-2: #e2e0e0;
+  --color-border-3: #d9d7d6;
+  --color-border-4: #c6c2c1;
+  --color-bg-1: #ffffff;
+  --color-bg-2: #fdfdfd;
+  --color-bg-3: #f9f9f9;
+  --color-bg-4: #f7f6f6;
+  --color-bg-5: #ecebeb;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-bg-popup: #ffffff;
+}
+
+/* 一级侧栏：#e0dddc，与主区 #fdfdfd 分区；侧栏内近白 token 重定义为暖灰，消除白块 */
+.arco-layout-sider {
+  background-color: #e0dddc;
+  --bg-1: #e8e6e5;
+  --bg-2: #e0dddc;
+  --bg-3: #e0dddc;
+  --bg-hover: #d5d2d1;
+  --bg-active: #d4d1d0;
+  --color-bg-1: #e8e6e5;
+  --color-bg-2: #e0dddc;
+  --color-bg-3: #e0dddc;
+  --color-fill-1: #e0dddc;
+  --color-fill-2: #e0dddc;
+  --color-fill-3: #d5d2d1;
+  --color-fill-4: #d4d1d0;
+  --border-base: #dbd9d8;
+}
+
+/* 批量工具条去黑边（UnoCSS rgba 拆分失效） */
+.arco-layout-sider [class*='border-\\[rgba'],
+.arco-layout-sider [class*='bg-fill-1'] {
+  border-color: transparent;
+}
+
+/* 侧栏 hover/active：执笔一级侧栏 #d5d2d1 / #d4d1d0 */
+.arco-layout-sider [class*='bg-\\[rgba']:hover,
+.arco-layout-sider .chat-history__item:hover {
+  background-color: #d5d2d1;
+}
+.arco-layout-sider .chat-history__item[class*='active'],
+.arco-layout-sider .chat-history__item[class*='selected'] {
+  background-color: #d4d1d0;
+}

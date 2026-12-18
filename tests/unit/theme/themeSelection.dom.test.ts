@@ -27,6 +27,7 @@ vi.mock('@renderer/theme/builtinThemes', () => ({
     { id: 'light', name: 'Light', appearance: 'light', builtin: true, created_at: 0, updated_at: 0 },
     { id: 'dark', name: 'Dark', appearance: 'dark', builtin: true, created_at: 0, updated_at: 0 },
   ] satisfies Theme[],
+  loadBuiltinThemeCss: async () => {},
 }));
 
 import { setActiveTheme } from '@/renderer/utils/theme/applyTheme';
