@@ -1,0 +1,33 @@
+packages/desktop/src/renderer/hooks/system/useTheme.ts
+  s_50275f7bdc3ac1::t_78d0d90132b72b 13
+  s_50275f7bdc3ac1::t_7c683af04cf0a2 35-37
+packages/desktop/src/renderer/utils/theme/applyTheme.ts
+  s_50275f7bdc3ac1::t_4860135754bc81 11
+  s_50275f7bdc3ac1::t_cd42e4f3d236f6 76-78
+packages/desktop/src/renderer/types.d.ts
+  s_50275f7bdc3ac1::t_e0aa64ceb59c36 21-25
+packages/desktop/src/renderer/theme/penTheme.css
+  s_50275f7bdc3ac1::t_c2c8db566cdb43 1-222
+  s_50275f7bdc3ac1::t_7ddca2b0761e49 223-225
+  s_50275f7bdc3ac1::t_e1623cac3f3458 226-254
+tests/unit/theme/themeSelection.dom.test.ts
+  s_50275f7bdc3ac1::t_46bb30a35179f8 30
+packages/desktop/src/renderer/theme/builtinThemes.ts
+  s_50275f7bdc3ac1::t_d5e4faa8a73b85 10-12,16-18,32-41,45-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "131462474c2ef8b1d59b2d4f1ddef511b047cb93",
+  "prompts": {},
+  "sessions": {
+    "s_50275f7bdc3ac1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4d2a0b5d-d24b-404a-828e-da1ef4889ae4",
+        "model": "glm-5.3"
+      },
+      "human_author": "MarvinZhang <zhangq95@chinatelecom.cn>"
+    }
+  }
+}
